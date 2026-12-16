@@ -2,6 +2,9 @@ name: Publish Shaker voice service to Hugging Face
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/masry-tts-service
 
 permissions:
   contents: read
