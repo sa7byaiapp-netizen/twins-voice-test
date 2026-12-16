@@ -18,7 +18,7 @@ jobs:
         with:
           ref: feature/masry-tts-service
 
-      - name: Create free ZeroGPU Space
+      - name: Create free Static Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
@@ -31,12 +31,11 @@ jobs:
           api.create_repo(
               repo_id="Ebrahim911/shaker-egyptian-voice",
               repo_type="space",
-              space_sdk="gradio",
-              space_hardware="zero-a10g",
+              space_sdk="static",
               private=True,
               exist_ok=True,
           )
-          print("Space repository is ready with ZeroGPU hardware.")
+          print("Private Static Space is ready. GPU hosting will be enabled after account eligibility.")
           PY
 
       - name: Sync Space files
@@ -45,5 +44,5 @@ jobs:
           github_repo_id: ${{ github.repository }}
           huggingface_repo_id: Ebrahim911/shaker-egyptian-voice
           hf_token: ${{ secrets.HF_TOKEN }}
-          space_sdk: gradio
+          space_sdk: static
           private: true
