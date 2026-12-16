@@ -15,6 +15,27 @@ jobs:
         with:
           ref: feature/masry-tts-service
 
+      - name: Create free ZeroGPU Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python -m pip install --quiet huggingface_hub
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.create_repo(
+              repo_id="Ebrahim911/shaker-egyptian-voice",
+              repo_type="space",
+              space_sdk="gradio",
+              space_hardware="zero-gpu",
+              private=True,
+              exist_ok=True,
+          )
+          print("Space repository is ready with ZeroGPU hardware.")
+          PY
+
       - name: Sync Space files
         uses: huggingface/hub-sync@v0.3.0
         with:
