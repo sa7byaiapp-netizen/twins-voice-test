@@ -1,0 +1,53 @@
+name: Apply for Shaker community GPU grant
+
+on:
+  push:
+    branches:
+      - feature/masry-tts-service
+    paths:
+      - .github/workflows/apply-gpu-grant.yml
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish Space and submit grant request
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python -m pip install --quiet --upgrade huggingface_hub
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+
+          repo_id = "Ebrahim911/shaker-egyptian-voice"
+          api = HfApi(token=os.environ["HF_TOKEN"])
+
+          api.update_repo_visibility(
+              repo_id=repo_id,
+              repo_type="space",
+              private=False,
+          )
+
+          title = "Apply for a GPU community grant: Personal project"
+          description = """Hello Hugging Face team,
+
+          Description of the app:
+          Shaker is an independent Arabic speech-generation demo focused on natural Egyptian Arabic. It uses the VoxCPM2 base model together with the Masry-Speech adapter to generate spoken Egyptian Arabic from text. The intended audience is Arabic-speaking users and developers interested in experimenting with expressive Egyptian Arabic speech synthesis.
+
+          Justification:
+          This is a small independent project, and we cannot cover the cost of dedicated GPU hardware. The model requires GPU acceleration for practical inference, and our goal is to provide a reliable, publicly accessible demo and inference service for community testing. We are requesting a community GPU grant for suitable dedicated hardware that can support persistent serving, rather than a short daily shared-GPU quota. We are happy to provide further technical details if needed.
+
+          Thank you for considering the request."""
+          discussion = api.create_discussion(
+              repo_id=repo_id,
+              repo_type="space",
+              title=title,
+              description=description,
+          )
+          print("Space visibility set to public.")
+          print("GPU grant discussion created:", discussion)
+          PY
