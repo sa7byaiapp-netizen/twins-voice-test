@@ -32,10 +32,10 @@ jobs:
               repo_id="Ebrahim911/shaker-egyptian-voice",
               repo_type="space",
               space_sdk="static",
-              private=True,
+              private=False,
               exist_ok=True,
           )
-          print("Private Static Space is ready. GPU hosting will be enabled after account eligibility.")
+          print("Public Static Space is ready. Community GPU grant application will follow.")
           PY
 
       - name: Sync Space files
@@ -45,4 +45,4 @@ jobs:
           huggingface_repo_id: Ebrahim911/shaker-egyptian-voice
           hf_token: ${{ secrets.HF_TOKEN }}
           space_sdk: static
-          private: true
+          private: false
