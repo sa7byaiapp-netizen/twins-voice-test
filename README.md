@@ -15,13 +15,14 @@ hf_oauth: true
 - `MLOpsMENA/Masry-Speech`
 - `OpenBMB/VoxCPM2`
 
-## التشغيل
+## النشر من GitHub
 
-1. أنشئ Hugging Face Space جديدًا واختر SDK: Gradio.
-2. اختر Hardware: ZeroGPU إذا كان متاحًا لحسابك.
-3. ارفع ملفات هذا المستودع إلى الـ Space أو اربطه بهذا الفرع.
-4. إذا طلب مستودع Masry-Speech موافقة وصول، أضف سرًا باسم `HF_TOKEN` من Settings → Variables and secrets. لا تضع الرمز في الكود.
-5. انتظر اكتمال بناء الـ Space ثم جرّب جملة قصيرة.
+1. أنشئ Hugging Face access token بصلاحية **Write** من إعدادات حسابك. لا ترسله في المحادثة.
+2. في GitHub افتح Settings → Secrets and variables → Actions، ثم أنشئ Repository secret اسمه `HF_TOKEN` والصق الرمز.
+3. افتح Actions وشغّل workflow باسم **Publish Shaker voice service to Hugging Face**.
+4. سينشئ الـ workflow مساحة خاصة باسم `Ebrahim911/shaker-egyptian-voice` ويرفع ملفات الخدمة.
+5. من إعدادات الـ Space اختر Hardware: **ZeroGPU** إذا كان متاحًا لحسابك.
+6. من Space Settings → Variables and secrets أضف `HF_TOKEN` أيضًا إذا كان مستودع Masry-Speech يطلب موافقة وصول.
 
 ## API
 
