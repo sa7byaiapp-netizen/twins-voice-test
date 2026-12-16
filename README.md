@@ -3,33 +3,27 @@ title: Shaker Egyptian Voice
 emoji: 🎙️
 colorFrom: purple
 colorTo: pink
-sdk: gradio
-app_file: app.py
+sdk: static
 pinned: false
-hf_oauth: true
 ---
 
 # شاكر — الصوت المصري
 
-خدمة تجريبية مستقلة لتوليد كلام باللهجة المصرية باستخدام:
+ملفات خدمة تجريبية مستقلة لتوليد الكلام باللهجة المصرية باستخدام:
 - `MLOpsMENA/Masry-Speech`
 - `OpenBMB/VoxCPM2`
 
-## النشر من GitHub
+## حالة النشر الحالية
 
-1. أنشئ Hugging Face access token بصلاحية **Write** من إعدادات حسابك. لا ترسله في المحادثة.
-2. في GitHub افتح Settings → Secrets and variables → Actions، ثم أنشئ Repository secret اسمه `HF_TOKEN` والصق الرمز.
-3. افتح Actions وشغّل workflow باسم **Publish Shaker voice service to Hugging Face**.
-4. سينشئ الـ workflow مساحة خاصة باسم `Ebrahim911/shaker-egyptian-voice` ويرفع ملفات الخدمة.
-5. من إعدادات الـ Space اختر Hardware: **ZeroGPU** إذا كان متاحًا لحسابك.
-6. من Space Settings → Variables and secrets أضف `HF_TOKEN` أيضًا إذا كان مستودع Masry-Speech يطلب موافقة وصول.
+هذه مساحة Static خاصة لحفظ ونشر ملفات الخدمة بدون تكلفة أثناء انتظار أهلية الاستضافة المجانية. **لن تولّد صوتًا الآن، ولم يتم ربطها بتطبيق شاكر بعد.**
 
-## API
+أظهر سجل GitHub أن Hugging Face يمنع حسابك حاليًا من إنشاء ZeroGPU مجانًا لأن عمر الحساب أقل من 30 يومًا. وفق توثيق Hugging Face، يلزم حساب شخصي موثّق البريد وعمره أكثر من 30 يومًا لاستضافة ZeroGPU مجانًا.
 
-تُتاح دالة Gradio باسم `/generate` عبر Gradio Client بعد تشغيل الـ Space. استخدم رابط الـ Space وبيانات الدخول المناسبة عند ربط التطبيق لاحقًا.
+بعد استيفاء شرط العمر، سنحوّل المساحة إلى Gradio + ZeroGPU ونختبر توليد الصوت قبل ربط التطبيق.
 
-## حدود النسخة التجريبية
+## ملفات الخدمة
 
-ZeroGPU المجاني له حصة استخدام يومية وطابور انتظار، لذلك هذه النسخة للاختبار وإثبات الربط فقط وليست ضمانًا لخدمة إنتاجية تعمل بلا انقطاع.
+- `app.py`: واجهة Gradio وتوليد الصوت.
+- `requirements.txt`: الاعتماديات المطلوبة.
 
 لا يحتوي هذا المستودع على كود تطبيق شاكر أو أسراره.
