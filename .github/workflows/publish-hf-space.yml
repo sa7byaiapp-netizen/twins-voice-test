@@ -32,7 +32,7 @@ jobs:
               repo_id="Ebrahim911/shaker-egyptian-voice",
               repo_type="space",
               space_sdk="gradio",
-              space_hardware="zero-gpu",
+              space_hardware="zero-a10g",
               private=True,
               exist_ok=True,
           )
